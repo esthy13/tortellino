@@ -1,5 +1,5 @@
 <p align="left">
-  <img src="docs/images/tortellino.png" alt="TORTELLINO logo" width="90" align="left" />
+  <img src="docs/images/tortellino.png" alt="TORTELLINO logo" width="60" align="left" />
 </p>
 
 # TORTELLINO
