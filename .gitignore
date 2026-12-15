@@ -1,6 +1,7 @@
 # Personal Folder to ignore
 rules
 prototype
+papers
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
