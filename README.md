@@ -4,7 +4,7 @@
 
 # TORTELLINO
 
-### **T**ransport **O**ptimization and **R**oute **T**ransformation through **E**thical **L**enses for **L**frastructure and **I**network **N**etwork **O**rganization
+### **T**ransport **O**ptimization and **R**oute **T**ransformation through **E**thical **L**enses for **I**nfrastructure and **N**etwork **O**rganization
 
 An AI-assisted framework for public transport planning, route analysis, and decision support, leveraging Large Language Models and Retrieval-Augmented Generation to transform heterogeneous operational knowledge into actionable planning insights.
 
