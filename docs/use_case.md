@@ -89,7 +89,54 @@ class Configure,Sensitivity,Export optional
 class DataProvider,Simulator external
 ```
 ## Notes
-- the 4 ethical frameworks where defined by our professor
 - the redesign frameworks for bus routes where taken from ?
 - the Open Data Providers are:
   ?
+### The ethical frameworks
+
+1. Utilitarianism — "The greatest total good"
+
+• Idea: Only the sum of benefits minus costs matters. If 100 people gain 2 minutes and 10 lose 5, the net balance is +150 minutes: do it.
+• Question: Which candidate produces the largest overall gain?
+• Rule: Minimize a weighted sum.
+• Indicators from the notebook:
+	• Δ car delay hours citywide;
+	• overlapping bus-km saved;
+	• average travel time change across O/D pairs.
+(This is effectively the objective function the notebook already computes.)
+• Main critique: Some people's losses are "offset" (or compensated for) by others' gains, even if the same groups are consistently harmed. Weights—such as TRAFFIC_WEIGHT = 5—are value judgments hidden inside a number. Song, Zhang, and Wei reason this way, and that is precisely where the cost shifts onto passengers without the total showing it.
+
+2. Egalitarianism — "Benefits and costs distributed equally"
+
+• Idea: How the outcome is distributed matters. An intervention that greatly improves the city center while worsening the suburbs is suspect, even if the net total is positive.
+• Question: Which candidate distributes gains and losses most uniformly?
+• Rule: Minimize the inequality of changes across units, measured using the Gini index or the standard deviation of Δ across cells, streets, and O/D pairs.
+• Watch out for the "leveling down" objection: The "do nothing" candidate achieves perfect equality because every Δ is zero. For this reason, the rule applies only to candidates on the Pareto frontier—those for which no alternative exists that performs better across all indicators.
+
+3. Rawlsian Justice — "Looking at the worst-off"
+
+• Idea (Rawls, Difference Principle): Inequalities are acceptable only if they improve the position of the most disadvantaged. An intervention is judged by its worst-case outcome, not its average.
+• Question: Under which candidate is the worst-off unit best off?
+• Rule: Maximin. Choose the candidate whose worst outcome is the least severe. In case of a tie, compare the second-worst, and so on (leximin).
+• Two readings, both to be presented:
+	• Who loses the most: the cell with the largest delay increase, the street with the greatest frequency loss, the O/D pair with the longest added delay;
+	• Who started out worst off: the streets already in the lowest frequency quartile today (priority_mask in the notebook). We check whether they improve or worsen.
+
+4. Sufficientarianism — "At least enough for everyone"
+
+• Idea: Neither equality nor maximization is required. What matters is that no one falls below a minimum threshold. Above the threshold, differences hold no moral weight.
+• Question: Which candidate keeps everyone above the minimum thresholds?
+• Rule:
+	• discard candidates that violate any threshold;
+	• if none meet all thresholds, the winner is the one with the smallest shortfall—meaning fewer units below threshold or a smaller distance from it.
+• Thresholds already present in the notebook:
+	• at least 6 trips/hour within 400 m (FREQUENT_PER_H);
+	• maximum O/D delay ≤ 5 min;
+	• at most 1 additional transfer;
+	• no outer cell exceeding the delay tolerance;
+	• coverage loss ≤ 1 percentage point.
+(The notebook's hard constraints are already sufficientarian, even if they aren't labeled as such.)
+• Critique: Thresholds are arbitrary, and someone sitting just barely above the threshold counts the same as someone far above it.
+Se ti serve aiuto per adattare il testo a un registro più formale/accademico o per tradurre altre sezioni del report o del notebook, condividile pure.
+
+![alt text](image.png)
