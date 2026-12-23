@@ -20,14 +20,33 @@ classDiagram
         +params: dict
     }
     class Outcome {
-        +traffic_delay_delta
-        +bus_freq_delta
-        +bus_freq_baseline
-        +od_time_delta
-        +bus_km_saved
+        +traffic_baseline: dict~str, SegmentState~
+        +traffic_scenario: dict~str, SegmentState~
+        +bus_freq_baseline: dict
+        +bus_freq_scenario: dict
+        +od_time_delta: dict
+        +bus_km_saved: float
+        +traffic_delay_delta() dict
+        +exhaust_delta() dict
+        +noise_delta_db() dict
+        +bus_freq_delta() dict
+    }
+    class SegmentState {
+        +length_m: float
+        +cars: float
+        +load: float
+        +delay_s: float
+        +los: str
+        +buses: float
+        +trams: float
+        +exhaust: float
+        +noise: float
+        +delay_hours() float
+        +congested() bool
     }
     Scenario "1" *-- "0..*" RouteChange
     Scenario "1" o-- "0..1" Outcome
+    Outcome *-- SegmentState
 
     class Simulator {
         <<interface>>
